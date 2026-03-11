@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estado del bot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    img {
+      max-width: 280px;
+      display: block;
+      margin-top: 16px;
+    }
+    .status {
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>WhatsApp Bot</h1>
+    <p class="status">Estado: <span id="status">Cargando...</span></p>
+    <div id="qrContainer"></div>
+  </div>
+
+  <script>
+    async function loadStatus() {
+      const res = await fetch("/api/status");
+      const data = await res.json();
+
+      document.getElementById("status").textContent = data.status;
+
+      const qrContainer = document.getElementById("qrContainer");
+      qrContainer.innerHTML = "";
+
+      if (data.qrImage) {
+        const img = document.createElement("img");
+        img.src = data.qrImage;
+        img.alt = "QR de WhatsApp";
+        qrContainer.appendChild(img);
+      } else if (data.status === "conectado") {
+        qrContainer.innerHTML = "<p>WhatsApp ya está vinculado.</p>";
+      } else {
+        qrContainer.innerHTML = "<p>No hay QR disponible en este momento.</p>";
+      }
+    }
+
+    loadStatus();
+    setInterval(loadStatus, 3000);
+  </script>
+</body>
+</html>

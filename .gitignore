@@ -1,0 +1,14 @@
+node_modules
+.env
+session_auth_info
+dist
+build
+.next
+coverage
+logs
+*.log
+session
+session_auth_info
+auth_info
+auth
+OPENAI_API_KEY
